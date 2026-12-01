@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Partner App Issues</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f3f6f7; --surface:#fff; --sunk:#eaeff1; --ink:#13212a; --muted:#566874; --line:#d7e0e4; --accent:#0d7377; --accent-ink:#fff;
+  --high:#a63434; --high-bg:#f8e2e2; --med:#94600e; --med-bg:#fbf1de; --low:#2a58a8; --low-bg:#e3ebf8;
+  --f-display:"Space Grotesk", system-ui, sans-serif; --f-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif; --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0e1519; --surface:#152027; --sunk:#1c2a32; --ink:#e3ebef; --muted:#93a5b0; --line:#2a3b46; --accent:#4cbfc2; --accent-ink:#06282a;
+  --high:#f08a8a; --high-bg:#401d1d; --med:#e8b660; --med-bg:#33270f; --low:#8db4f5; --low-bg:#1a2b47; color-scheme:dark }}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body)}
+.wrap{max-width:980px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 64px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:30px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:13.5px;margin-top:6px}
+.lede{color:var(--muted);max-width:70ch;margin:14px 0 0}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font:600 26px var(--f-display);font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.high b{color:var(--high)}.tile.med b{color:var(--med)}.tile.low b{color:var(--low)}
+@media (max-width:640px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.filters button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.list{display:flex;flex-direction:column;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;border-left:4px solid var(--sev)}
+details.high{--sev:var(--high);--sev-bg:var(--high-bg)}details.med{--sev:var(--med);--sev-bg:var(--med-bg)}details.low{--sev:var(--low);--sev-bg:var(--low-bg)}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.id{font:500 12px var(--f-mono);color:var(--muted);padding-top:3px}
+.title{font-weight:600;min-width:0}
+.title small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.sev{background:var(--sev-bg);color:var(--sev)}
+.pill.src{background:var(--sunk);color:var(--muted)}
+.body{padding:0 16px 16px 16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;font-size:14px}
+.body dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.body dd{margin:0;min-width:0}
+.body ul{margin:0;padding-left:18px}
+@media (max-width:640px){summary{grid-template-columns:1fr}.pills{justify-content:flex-start}.body{grid-template-columns:1fr}.body dt{padding-top:6px}}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Partner App Issues</h1>
+  <div class="meta">Ultimutt partner app (Kotlin Multiplatform) · branch <code>release/partner_v1.1.25</code> · commit <code>0f34d61e</code> · reviewed 1 Dec 2026</div>
+  <p class="lede">Issues found while mapping the app's architecture and API surface. Every item was checked against the source at the commit above. "Verified" means the issue was found and confirmed in the code. "Documented" means the team's own docs already describe it and the code confirms it is still there. Paths are relative to <code>composeApp/src/commonMain/kotlin/in/ultimutt/partner/</code> unless stated.</p>
+
+  <div class="summary" id="summary"></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter by severity"></div>
+  <div class="list" id="list"></div>
+
+  <footer>Severity: <b>High</b> loses data or breaks a live feature for partners or customers. <b>Medium</b> can lose data or visibility in narrower cases. <b>Low</b> is dead code, missing wiring, architecture or documentation drift.</footer>
+</div>
+
+<script>
+const ISSUES = [
+ {id:"BUG-01", sev:"high", src:"Verified", area:"Networking · GPS",
+  t:"Trip location pings are never retried after a dropped connection",
+  sub:"The retry rule only matches PUT, but trip location is sent as POST",
+  where:["data/remote/HttpClientFactory.kt:173","data/remote/api/UserApiService.kt:96"],
+  d:"The Ktor retry plugin retries location pings on any I/O failure, but only inside the <code>HttpMethod.Put</code> branch. It checks for both <code>me/location</code> and <code>trip/location</code>, and its comment calls both PUT. <code>updateTripLocation()</code> actually sends <code>POST orders/{code}/trip/location</code>, so it falls into the POST branch, which only retries <code>auth/otp/request</code> on timeout.",
+  impact:"The comment describes the production failure this rule was written for: switching from NORMAL to RIGOROUS tracking at trip start leaves a dead pooled connection, and the next ping fails with \"Channel is already closed\". That fix now only protects the partner's general position. Trip pings, which feed the customer's live-tracking screen, are still dropped every tick until the pool evicts the dead connection.",
+  fix:"Retry <code>trip/location</code> in the POST branch too (it is an idempotent coordinate overwrite), or match the two location paths before switching on method. Correct the comment and add a test in the HttpClientFactory tests for a POST to <code>trip/location</code> failing once."},
+
+ {id:"BUG-02", sev:"high", src:"Documented", area:"Photo uploads",
+  t:"Un-uploaded inspection photos are silently deleted after 7 days",
+  sub:"purgeStaleBatches() deletes a whole stage regardless of upload state",
+  where:["domain/service/PhotoUploadManager.kt:504","PhotoUploadManager.kt:839 (SEVEN_DAYS_MS)"],
+  d:"At the top of every drain-loop pass, any batch older than 7 days is removed from the queue and <code>clearDraft()</code> deletes its stage directory. This happens whether the photos are attached, confirmed or uploaded, with no backend call. The only trace is a Crashlytics non-fatal.",
+  impact:"Permanent loss of inspection evidence. The partner sees nothing, and <code>UploadSessionStore</code> still marks the stage done, so the booking keeps showing it as complete. This contradicts the team's own rule that local bytes stay until the backend confirms (<code>skills/uploads/SKILL.md</code>).",
+  fix:"Needs a product decision. Options: never purge unconfirmed batches; or purge only confirmed ones; or surface the batch to the partner and admin before deleting. Update the test <i>a batch still pending 7 days after capture is purged silently</i> to match."},
+
+ {id:"BUG-03", sev:"med", src:"Verified", area:"Photo uploads",
+  t:"One corrupt queue entry wipes the whole upload queue",
+  sub:"UploadQueueStore.decode() resets to an empty list on any parse error",
+  where:["data/local/UploadQueueStore.kt:100-108"],
+  d:"All batches are stored as one JSON blob. If decoding fails, <code>decode()</code> logs and returns <code>emptyList()</code>, so every batch disappears from the queue. The photo files stay on disk with nothing pointing at them, and <code>onOrderClosed()</code> later deletes order directories that no live batch references.",
+  impact:"A single malformed record (for example after an app update that changes <code>UploadBatch</code>) loses every pending upload on the device.",
+  fix:"Decode batches one by one and drop only the bad ones, or keep the raw blob aside before resetting. Rebuild batches from orphaned draft directories instead of deleting them."},
+
+ {id:"BUG-04", sev:"med", src:"Documented", area:"Photo uploads · Inspection",
+  t:"Race can delete a queued batch's photos from the inspection screen",
+  sub:"navigateAwayAsAlreadyDone() clears the same directory a queued batch uses",
+  where:["ui/screens/inspection/InspectionViewModel.kt:136","InspectionViewModel.kt:184-185"],
+  d:"<code>checkForBackendOverride()</code> keeps listening for <code>ORDER_REFRESH_NEEDED</code> even after <code>init</code> stops because a queued batch exists. If that event arrives after the stage is attached on the server, <code>navigateAwayAsAlreadyDone()</code> calls <code>clearDraft()</code> on the directory the live batch still needs.",
+  impact:"Photos not yet PUT to S3 can be deleted. The window is narrow and it has not been reproduced.",
+  fix:"Do not subscribe to the override check when <code>queuedBatchExists</code> is true, or skip <code>clearDraft()</code> while a batch for that stage is in the queue."},
+
+ {id:"BUG-05", sev:"med", src:"Documented", area:"Photo uploads",
+  t:"Re-enqueueing a stage can move photos backwards to PENDING_COMPRESS",
+  sub:"Item states are supposed to move only forward",
+  where:["domain/service/PhotoUploadManager.kt:213 (enqueue)"],
+  d:"<code>enqueue()</code> carries mediaCodes forward by <code>photoId</code>, but it can turn a prior READY item back into PENDING_COMPRESS. Only the <code>queuedBatchExists</code> guard in <code>InspectionViewModel</code> stops this today.",
+  impact:"If any other caller re-enqueues, a photo whose size was already sent to <code>media/upload-urls</code> could be recompressed, so the bytes no longer match the size the backend expects.",
+  fix:"Make <code>enqueue()</code> keep each existing item's state and file when the photoId matches, so the invariant holds without relying on the ViewModel guard."},
+
+ {id:"BUG-06", sev:"med", src:"Documented", area:"Crash reporting",
+  t:"Expected failures crowd out real crashes in Crashlytics",
+  sub:"Every AppLogger.e(msg, throwable) files a non-fatal",
+  where:["util/AppLogger.kt:43"],
+  d:"<code>AppLogger.e()</code> calls <code>recordException()</code> whenever a throwable is passed (about 40 call sites). Crashlytics keeps only eight non-fatals per session.",
+  impact:"Offline, cancelled and validation errors evict the non-fatals that matter, so real problems go missing from reports.",
+  fix:"The planned change: make <code>w()</code>/<code>e()</code> breadcrumbs only and add <code>reportNonFatal(msg, throwable)</code> as the one call that files a non-fatal. Until then, log expected failures with <code>AppLogger.w()</code>."},
+
+ {id:"BUG-07", sev:"low", src:"Verified", area:"Photo uploads · iOS",
+  t:"Stalled uploads are only logged on iOS",
+  sub:"No alert tells the partner photos are stuck",
+  where:["composeApp/src/iosMain/…/domain/service/UploadNotifier.ios.kt:33"],
+  d:"Android shows a stalled-upload alert that deep-links to the booking. On iOS, <code>onStalled()</code> only writes a log line, and there is no periodic retry worker; leftover batches resume only on the next launch.",
+  impact:"iOS partners do not know their inspection photos have not reached the backend.",
+  fix:"Post a local notification from <code>onStalled()</code> on iOS, deep-linking to the booking like Android."},
+
+ {id:"BUG-08", sev:"low", src:"Verified", area:"Analytics",
+  t:"Upload retry and failure analytics events are never sent",
+  sub:"Four events exist with no callers",
+  where:["util/AnalyticsEvents.kt:78-95"],
+  d:"<code>logInspectionAutoRetry</code>, <code>logInspectionPhotoFailed</code>, <code>logInspectionManualRetry</code> and <code>logInspectionManualRetryResult</code> are defined but nothing calls them. <code>PhotoUploadManager</code> sends no analytics at all, and <code>inspection_submitted</code> fires when photos are queued, not when the backend accepts them.",
+  impact:"No dashboard can show how often uploads retry, stall or fail.",
+  fix:"Call the events from <code>backOff()</code>, the stalled path and <code>syncNow()</code>, or delete them."},
+
+ {id:"CLEAN-09", sev:"low", src:"Verified", area:"Dead code",
+  t:"Unused API calls and queue helpers",
+  sub:"Defined, never called",
+  where:["data/remote/api/UserApiService.kt:36 (refreshToken)","UserApiService.kt:50 (getUserProfile → GET user/profile)","domain/service/PhotoUploadManager.kt:145, 178 (pendingForOrder, hasPendingFor)"],
+  d:"<code>UserApiService.refreshToken()</code> is never called; <code>TokenInterceptor</code> refreshes on its own client. <code>getUserProfile()</code> and <code>UserRepository.getUserProfile()</code> have no callers. <code>pendingForOrder()</code> and <code>hasPendingFor()</code> have no callers, so the booking screen shows no per-order upload state.",
+  impact:"Misleading API surface: <code>GET user/profile</code> looks used but isn't, and a second refresh path invites someone to use it and bypass the refresh mutex.",
+  fix:"Delete the unused calls, or wire <code>hasPendingFor()</code> into booking detail to show pending uploads."},
+
+ {id:"GAP-10", sev:"low", src:"Verified", area:"Leaderboard",
+  t:"Leaderboard has no backend endpoint",
+  sub:"TODO(API) in the ViewModel",
+  where:["ui/screens/leaderboard/LeaderboardViewModel.kt:20"],
+  d:"The screen exists, but <code>LeaderboardViewModel</code> carries <code>TODO(API): wire to GetLeaderboardUseCase once the endpoint is available</code>. No leaderboard endpoint exists in <code>Endpoints.kt</code>.",
+  impact:"The screen cannot show real rankings.",
+  fix:"Agree the endpoint with backend, add it to <code>Endpoints.kt</code>, a use case and the ViewModel, or hide the entry point until then."},
+
+ {id:"ARCH-11", sev:"low", src:"Documented", area:"Architecture",
+  t:"Two screens break the ViewModel-only rule",
+  sub:"Known violations listed in AGENTS.md / CLAUDE.md",
+  where:["ui/screens/bookingdetail/BookingDetailScreen.kt:172","ui/screens/auth/PermissionGateScreen.kt:82-83"],
+  d:"<code>BookingDetailScreen</code> maps each <code>OrderAction</code> to ViewModel calls and navigation inside the composable's <code>onAction</code>. <code>PermissionGateScreen</code> resolves <code>PermissionsManager</code> and <code>LocationService</code> with <code>koinInject()</code> instead of going through a ViewModel.",
+  impact:"Order-action logic can't be unit tested, and the pattern spreads if copied.",
+  fix:"Move the action dispatch into <code>BookingDetailViewModel</code> as a sealed Action + Event channel; give PermissionGateScreen a ViewModel."},
+
+ {id:"DOC-12", sev:"low", src:"Verified", area:"Documentation",
+  t:"UI rulebook describes deep links that no longer exist",
+  sub:"skills/ui-screens/SKILL.md is out of date",
+  where:["skills/ui-screens/SKILL.md:152 (repo root)","navigation/AppNavGraph.kt:592"],
+  d:"The rulebook says <code>BOOKING_DETAIL</code> and <code>INSPECTION</code> are <code>navDeepLink</code> destinations that default a missing <code>orderCode</code> to an empty string. <code>AppNavGraph.kt</code> has no <code>navDeepLink</code> any more; a comment explains it was removed because a cold-start link skipped Splash, Remote Config, force upgrade and sign-in. Booking links now arrive through <code>pendingDeepLink</code> / <code>warmDeepLink</code>.",
+  impact:"Someone following the doc could add a <code>navDeepLink</code> back and reintroduce the splash bypass.",
+  fix:"Update the paragraph to describe the current deep-link path and warn against <code>navDeepLink</code>."},
+];
+
+const SEV = {high:"High", med:"Medium", low:"Low"};
+let filter = "all";
+function render(){
+  const count = s=>ISSUES.filter(i=>i.sev===s).length;
+  document.getElementById("summary").innerHTML =
+    `<div class="tile"><b>${ISSUES.length}</b><span>issues</span></div>` +
+    ["high","med","low"].map(s=>`<div class="tile ${s}"><b>${count(s)}</b><span>${SEV[s]}</span></div>`).join("");
+  document.getElementById("filters").innerHTML = ["all","high","med","low"].map(f=>
+    `<button data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":SEV[f]}</button>`).join("");
+  document.getElementById("list").innerHTML = ISSUES.filter(i=>filter==="all"||i.sev===filter).map(i=>`
+    <details class="${i.sev}" id="${i.id}">
+      <summary>
+        <span class="id">${i.id}</span>
+        <span class="title">${i.t}<small>${i.area} · ${i.sub}</small></span>
+        <span class="pills"><span class="pill sev">${SEV[i.sev]}</span><span class="pill src">${i.src}</span></span>
+      </summary>
+      <dl class="body">
+        <dt>Where</dt><dd><ul>${i.where.map(w=>`<li><code>${w}</code></li>`).join("")}</ul></dd>
+        <dt>What</dt><dd>${i.d}</dd>
+        <dt>Impact</dt><dd>${i.impact}</dd>
+        <dt>Suggested fix</dt><dd>${i.fix}</dd>
+      </dl>
+    </details>`).join("");
+}
+document.getElementById("filters").addEventListener("click", e=>{
+  const b = e.target.closest("[data-f]"); if(!b) return; filter = b.dataset.f; render();
+});
+render();
+const target = location.hash && document.querySelector(location.hash);
+if (target && target.tagName === "DETAILS") target.open = true;
+</script>
+</body>
+</html>
