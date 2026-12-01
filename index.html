@@ -24,7 +24,7 @@ h1{font-size:30px}
 code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .meta{color:var(--muted);font-size:13.5px;margin-top:6px}
 .lede{color:var(--muted);max-width:70ch;margin:14px 0 0}
-.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 18px}
+.summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:26px 0 18px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .tile b{display:block;font:600 26px var(--f-display);font-variant-numeric:tabular-nums}
 .tile span{font-size:13px;color:var(--muted)}
@@ -51,17 +51,58 @@ summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-
 .body dd{margin:0;min-width:0}
 .body ul{margin:0;padding-left:18px}
 @media (max-width:640px){summary{grid-template-columns:1fr}.pills{justify-content:flex-start}.body{grid-template-columns:1fr}.body dt{padding-top:6px}}
+.verified{margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);background:var(--surface);border-radius:8px;font-size:14px}
+.prioritise{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}
+.prioritise h2{font-size:18px}
+.prioritise p{margin:0;color:var(--muted);font-size:14px;max-width:75ch}
+.send{display:flex;flex-direction:column;gap:8px}
+.send label{font-size:13px;font-weight:600}
+.send label span{font-weight:400;color:var(--muted)}
+.send input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:340px;width:100%}
+.sendrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:13.5px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.status{font-size:13px;color:var(--muted)}
+.fine{font-size:12.5px!important}
+.card{display:flex;flex-direction:column}
+.card details{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.prio{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px;background:var(--surface);border:1px solid var(--line);border-top:0;border-left:4px solid var(--sev);border-radius:0 0 10px 10px;font-size:12.5px;color:var(--muted)}
+.card.high{--sev:var(--high)}.card.med{--sev:var(--med)}.card.low{--sev:var(--low)}
+.prio button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:6px;padding:3px 9px;cursor:pointer}
+.prio button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.prio button:focus-visible,.btn:focus-visible,.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tile.mine b{color:var(--accent)}
 footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Partner App Issues</h1>
-  <div class="meta">Ultimutt partner app (Kotlin Multiplatform) · branch <code>release/partner_v1.1.25</code> · commit <code>0f34d61e</code> · reviewed 1 Dec 2026</div>
-  <p class="lede">Issues found while mapping the app's architecture and API surface. Every item was checked against the source at the commit above. "Verified" means the issue was found and confirmed in the code. "Documented" means the team's own docs already describe it and the code confirms it is still there. Paths are relative to <code>composeApp/src/commonMain/kotlin/in/ultimutt/partner/</code> unless stated.</p>
+  <div class="meta">Ultimutt partner app (Kotlin Multiplatform) · found on <code>release/partner_v1.1.25</code> (<code>0f34d61e</code>) · re-verified on <code>release/partner_v1.1.26</code> (<code>e887f7ed</code>) · 1 Dec 2026</div>
+  <div class="verified">All 12 issues are still present on <b>release/partner_v1.1.26</b>. That branch adds only a merge commit (PR #9) whose code is identical to 1.1.25; each issue was re-checked directly on it at the same lines.</div>
+  <p class="lede">Issues found while mapping the app's architecture and API surface. Every item was checked against the source at the commits above. "Verified" means the issue was found and confirmed in the code. "Documented" means the team's own docs already describe it and the code confirms it is still there. Paths are relative to <code>composeApp/src/commonMain/kotlin/in/ultimutt/partner/</code> unless stated.</p>
 
   <div class="summary" id="summary"></div>
+
+  <section class="prioritise" aria-labelledby="prio-h">
+    <h2 id="prio-h">Set your priorities</h2>
+    <p>Pick a priority on each issue below. Your choices are saved in this browser only, so nobody else sees them until you send them. Sending opens a new GitHub issue on this repo with your list filled in; GitHub shows your account on it, so everyone can see who set which priority.</p>
+    <div class="send">
+      <label for="who">Your name or role <span>(optional, appears in the issue)</span></label>
+      <input id="who" type="text" maxlength="60" placeholder="e.g. Android lead">
+      <div class="sendrow">
+        <a class="btn primary" id="sendBtn" href="#" target="_blank" rel="noopener">Send my priorities as a GitHub issue</a>
+        <button class="btn" id="copyBtn" type="button">Copy as text</button>
+        <button class="btn" id="clearBtn" type="button">Clear my priorities</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+      <p class="fine">Needs a GitHub account. Nothing is sent until you submit the issue on GitHub, and nothing else about you is collected by this page.</p>
+    </div>
+  </section>
+
   <div class="filters" id="filters" role="group" aria-label="Filter by severity"></div>
+  <div class="filters" id="sorts" role="group" aria-label="Order"></div>
   <div class="list" id="list"></div>
 
   <footer>Severity: <b>High</b> loses data or breaks a live feature for partners or customers. <b>Medium</b> can lose data or visibility in narrower cases. <b>Low</b> is dead code, missing wiring, architecture or documentation drift.</footer>
@@ -137,7 +178,7 @@ const ISSUES = [
   t:"Unused API calls and queue helpers",
   sub:"Defined, never called",
   where:["data/remote/api/UserApiService.kt:36 (refreshToken)","UserApiService.kt:50 (getUserProfile → GET user/profile)","domain/service/PhotoUploadManager.kt:145, 178 (pendingForOrder, hasPendingFor)"],
-  d:"<code>UserApiService.refreshToken()</code> is never called; <code>TokenInterceptor</code> refreshes on its own client. <code>getUserProfile()</code> and <code>UserRepository.getUserProfile()</code> have no callers. <code>pendingForOrder()</code> and <code>hasPendingFor()</code> have no callers, so the booking screen shows no per-order upload state.",
+  d:"<code>UserApiService.refreshToken()</code> is never called; <code>TokenInterceptor</code> refreshes on its own client. <code>getUserProfile()</code> is only called by its own wrapper, <code>UserRepository.getUserProfile()</code>, which nothing calls. <code>pendingForOrder()</code> and <code>hasPendingFor()</code> are used only in <code>PhotoUploadManagerTest</code>, so the booking screen shows no per-order upload state.",
   impact:"Misleading API surface: <code>GET user/profile</code> looks used but isn't, and a second refresh path invites someone to use it and bypass the refresh mutex.",
   fix:"Delete the unused calls, or wire <code>hasPendingFor()</code> into booking detail to show pending uploads."},
 
@@ -167,16 +208,61 @@ const ISSUES = [
 ];
 
 const SEV = {high:"High", med:"Medium", low:"Low"};
-let filter = "all";
+const PRIOS = [
+  {k:"P0", label:"P0 · fix now"}, {k:"P1", label:"P1 · this release"}, {k:"P2", label:"P2 · next release"},
+  {k:"P3", label:"P3 · backlog"}, {k:"WONT", label:"Won't fix"},
+];
+const PRIO_RANK = {P0:0, P1:1, P2:2, P3:3, WONT:4};
+const REPO_ISSUES = "https://github.com/jasmeet-001/bugs-issues-partners-app/issues/new";
+const STORE_KEY = "partner-issues.priorities.v1", WHO_KEY = "partner-issues.who.v1";
+
+function load(k, fallback){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+let mine = load(STORE_KEY, {});
+let filter = "all", order = "default";
+const openIds = new Set();
+
+function plain(html){ const d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+function reportText(){
+  const who = document.getElementById("who").value.trim();
+  const rows = ISSUES.filter(i=>mine[i.id]).sort((a,b)=>PRIO_RANK[mine[a.id]]-PRIO_RANK[mine[b.id]]);
+  const lines = [
+    `Priorities set by: ${who || "(not given)"}`,
+    `Report: release/partner_v1.1.26 (e887f7ed)`,
+    "",
+    "| Issue | Severity | My priority | Title |",
+    "|---|---|---|---|",
+    ...rows.map(i=>`| ${i.id} | ${SEV[i.sev]} | ${PRIOS.find(p=>p.k===mine[i.id]).label} | ${plain(i.t)} |`),
+  ];
+  const left = ISSUES.length - rows.length;
+  if (left) lines.push("", `Not prioritised: ${ISSUES.filter(i=>!mine[i.id]).map(i=>i.id).join(", ")}`);
+  return lines.join("\n");
+}
+function updateSend(){
+  const n = Object.keys(mine).length;
+  const btn = document.getElementById("sendBtn");
+  btn.setAttribute("aria-disabled", n ? "false" : "true");
+  const who = document.getElementById("who").value.trim();
+  const title = `Priorities${who ? " from " + who : ""}: ${n} of ${ISSUES.length} issues`;
+  btn.href = n ? `${REPO_ISSUES}?title=${encodeURIComponent(title)}&body=${encodeURIComponent(reportText())}` : "#";
+  document.getElementById("status").textContent = n ? `${n} of ${ISSUES.length} prioritised` : "Pick a priority on at least one issue to send.";
+}
+
 function render(){
   const count = s=>ISSUES.filter(i=>i.sev===s).length;
   document.getElementById("summary").innerHTML =
     `<div class="tile"><b>${ISSUES.length}</b><span>issues</span></div>` +
-    ["high","med","low"].map(s=>`<div class="tile ${s}"><b>${count(s)}</b><span>${SEV[s]}</span></div>`).join("");
+    ["high","med","low"].map(s=>`<div class="tile ${s}"><b>${count(s)}</b><span>${SEV[s]}</span></div>`).join("") +
+    `<div class="tile mine"><b>${Object.keys(mine).length}</b><span>you prioritised</span></div>`;
   document.getElementById("filters").innerHTML = ["all","high","med","low"].map(f=>
-    `<button data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All":SEV[f]}</button>`).join("");
-  document.getElementById("list").innerHTML = ISSUES.filter(i=>filter==="all"||i.sev===filter).map(i=>`
-    <details class="${i.sev}" id="${i.id}">
+    `<button data-f="${f}" aria-pressed="${f===filter}">${f==="all"?"All severities":SEV[f]}</button>`).join("");
+  document.getElementById("sorts").innerHTML = [["default","Report order"],["mine","Sort by my priority"]].map(([k,l])=>
+    `<button data-o="${k}" aria-pressed="${k===order}">${l}</button>`).join("");
+  let items = ISSUES.filter(i=>filter==="all"||i.sev===filter);
+  if (order === "mine") items = [...items].sort((a,b)=>(mine[a.id]?PRIO_RANK[mine[a.id]]:9)-(mine[b.id]?PRIO_RANK[mine[b.id]]:9));
+  document.getElementById("list").innerHTML = items.map(i=>`
+    <article class="card ${i.sev}">
+    <details class="${i.sev}" id="${i.id}"${openIds.has(i.id)?" open":""}>
       <summary>
         <span class="id">${i.id}</span>
         <span class="title">${i.t}<small>${i.area} · ${i.sub}</small></span>
@@ -188,14 +274,45 @@ function render(){
         <dt>Impact</dt><dd>${i.impact}</dd>
         <dt>Suggested fix</dt><dd>${i.fix}</dd>
       </dl>
-    </details>`).join("");
+    </details>
+    <div class="prio" role="group" aria-label="Your priority for ${i.id}">Your priority:
+      ${PRIOS.map(p=>`<button type="button" data-issue="${i.id}" data-p="${p.k}" aria-pressed="${mine[i.id]===p.k}">${p.label}</button>`).join("")}
+    </div>
+    </article>`).join("");
+  updateSend();
 }
+
 document.getElementById("filters").addEventListener("click", e=>{
   const b = e.target.closest("[data-f]"); if(!b) return; filter = b.dataset.f; render();
 });
+document.getElementById("sorts").addEventListener("click", e=>{
+  const b = e.target.closest("[data-o]"); if(!b) return; order = b.dataset.o; render();
+});
+document.getElementById("list").addEventListener("click", e=>{
+  const b = e.target.closest("[data-p]"); if(!b) return;
+  const id = b.dataset.issue, p = b.dataset.p;
+  if (mine[id] === p) delete mine[id]; else mine[id] = p;
+  save(STORE_KEY, mine); render();
+  const again = document.querySelector(`[data-issue="${id}"][data-p="${p}"]`); if (again) again.focus();
+});
+document.getElementById("list").addEventListener("toggle", e=>{
+  if (e.target.tagName === "DETAILS") e.target.open ? openIds.add(e.target.id) : openIds.delete(e.target.id);
+}, true);
+const whoInput = document.getElementById("who");
+whoInput.value = load(WHO_KEY, "");
+whoInput.addEventListener("input", ()=>{ save(WHO_KEY, whoInput.value); updateSend(); });
+document.getElementById("copyBtn").addEventListener("click", async ()=>{
+  const status = document.getElementById("status");
+  try { await navigator.clipboard.writeText(reportText()); status.textContent = "Copied."; }
+  catch(e){ status.textContent = "Copy failed. Select the text from the GitHub issue instead."; }
+});
+document.getElementById("clearBtn").addEventListener("click", ()=>{
+  mine = {}; save(STORE_KEY, mine); render(); document.getElementById("status").textContent = "Your priorities were cleared.";
+});
+
 render();
 const target = location.hash && document.querySelector(location.hash);
-if (target && target.tagName === "DETAILS") target.open = true;
+if (target && target.tagName === "DETAILS") { target.open = true; openIds.add(target.id); }
 </script>
 </body>
 </html>
